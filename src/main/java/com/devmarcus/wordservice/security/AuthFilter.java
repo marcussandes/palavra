@@ -13,10 +13,13 @@ import javax.sql.rowset.serial.SerialException;
 import java.io.IOException;
 
 @Component
-@RequiredArgsConstructor
 public class AuthFilter extends OncePerRequestFilter {
 
     private final AuthClient authClient;
+
+    public AuthFilter(AuthClient authClient) {
+        this.authClient = authClient;
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
